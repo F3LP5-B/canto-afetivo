@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1114">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Marcela — um lugar só nosso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="intro" aria-hidden="true">
+    <p>M <span>&</span> F</p>
+    <div class="intro-linha"><i></i></div>
+  </div>
+  <div class="progresso" aria-hidden="true"><i></i></div>
+
+  <nav class="topbar" aria-label="Navegação principal">
+    <a class="marca" href="#inicio" aria-label="Voltar ao início">M <span>&</span> F</a>
+    <div class="topbar-links">
+      <a href="#saudade-section">Saudade</a>
+      <a href="#memorias">Memórias</a>
+      <a href="#carta">Carta</a>
+    </div>
+  </nav>
+
+  <nav class="nav-mobile" aria-label="Navegação móvel">
+    <a href="#inicio"><span>⌂</span><small>Início</small></a>
+    <a href="#saudade-section"><span>♥</span><small>Saudade</small></a>
+    <a href="#memorias"><span>◫</span><small>Fotos</small></a>
+    <a href="#carta"><span>✦</span><small>Carta</small></a>
+  </nav>
+
+  <main>
+    <header class="hero" id="inicio">
+      <div class="hero-foto">
+        <img id="foto-capa" alt="Marcela e Felipe se beijando">
+        <p class="foto-nota">um instante que eu quero lembrar sempre</p>
+      </div>
+      <div class="hero-conteudo">
+        <p class="eyebrow">Para você, Marcela</p>
+        <h1>O meu lugar favorito é <em>perto de você.</em></h1>
+        <p class="lead">Um cantinho só nosso, feito para guardar pequenos momentos e todos os beijos que ainda vêm pela frente.</p>
+        <p class="visita" id="visita"></p>
+      </div>
+      <a class="rolar" href="#saudade-section" aria-label="Ir para o contador de saudade"><span>Descer</span><b>↓</b></a>
+    </header>
+
+    <section class="saudade-section" id="saudade-section">
+      <div class="saudade-copy reveal">
+        <p class="eyebrow">Aqui a saudade vira número</p>
+        <h2>Cada vez que você sentir minha falta,<br><em>aperta aqui.</em></h2>
+      </div>
+      <div class="saudade-acao reveal">
+        <button id="saudade" class="coracao" type="button" aria-label="Estou com saudade">♥</button>
+        <p id="total" aria-live="polite"></p>
+        <p id="recado" class="recado" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="memorias" id="memorias">
+      <header class="secao-titulo reveal">
+        <p class="eyebrow">Arquivo afetivo</p>
+        <h2>Alguns pedaços<br><em>da gente.</em></h2>
+      </header>
+      <div id="galeria" class="galeria reveal"></div>
+    </section>
+
+    <section class="carta" id="carta">
+      <div class="carta-papel reveal">
+        <p class="eyebrow">Uma carta para guardar</p>
+        <h2>Marcela,</h2>
+        <div class="carta-corpo">
+          <p>Fiz este lugar porque queria que a gente tivesse um canto para guardar o que não cabe numa mensagem.</p>
+          <p>Que cada foto aqui seja uma lembrança. Que cada visita seja um motivo para sorrir. E que a gente nunca se acostume com o cuidado de amar.</p>
+          <p>Quando bater a saudade, aperta o coração. Depois volta, porque eu ainda estou só começando a viver todas as coisas que quero viver com você.</p>
+        </div>
+        <p class="assinatura">Com todo o meu amor,<br><em>Felipe</em></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="visor" aria-label="Foto ampliada">
+    <button id="fechar-visor" type="button" aria-label="Fechar foto ampliada">Fechar <span>×</span></button>
+    <img alt="Foto ampliada">
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
