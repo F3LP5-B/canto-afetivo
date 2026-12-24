@@ -60,12 +60,11 @@
       </div>
     </section>
 
-    <section class="memorias" id="memorias">
-      <header class="secao-titulo reveal">
-        <p class="eyebrow">Arquivo afetivo</p>
-        <h2>Alguns pedaços<br><em>da gente.</em></h2>
+    <section class="memorias linha-tempo reveal" id="memorias" aria-labelledby="titulo-linha-tempo">
+      <header class="linha-tempo-cabecalho">
+        <h2 id="titulo-linha-tempo">Um dia de cada vez,<br><em>sempre nós.</em></h2>
       </header>
-      <div id="galeria" class="galeria reveal"></div>
+      <ol id="linha-tempo" class="linha-tempo-lista" aria-label="Linha do tempo das nossas lembranças"></ol>
     </section>
 
     <section class="carta" id="carta">
@@ -82,9 +81,19 @@
     </section>
   </main>
 
-  <dialog id="visor" aria-label="Foto ampliada">
+  <dialog id="visor" aria-label="Foto da linha do tempo">
     <button id="fechar-visor" type="button" aria-label="Fechar foto ampliada">Fechar <span>×</span></button>
-    <img alt="Foto ampliada">
+    <button id="foto-anterior" class="visor-nav visor-anterior" type="button" aria-label="Ver foto anterior">←</button>
+    <figure class="visor-conteudo">
+      <img id="imagem-visor" alt="">
+      <figcaption class="visor-legenda">
+        <p id="visor-data" class="visor-data"></p>
+        <h2 id="visor-titulo"></h2>
+        <p id="visor-descricao"></p>
+        <p id="visor-contador" class="visor-contador" aria-live="polite"></p>
+      </figcaption>
+    </figure>
+    <button id="proxima-foto" class="visor-nav visor-proxima" type="button" aria-label="Ver próxima foto">→</button>
   </dialog>
 
   <script type="module" src="/src/main.ts"></script>

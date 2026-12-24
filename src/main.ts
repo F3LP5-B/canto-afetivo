@@ -47,13 +47,55 @@ if (!movimentoReduzido && matchMedia("(min-width: 901px)").matches) {
   }, { passive: true });
 }
 
+type DetalhesFoto = {
+  data: string;
+  ordem: number;
+  titulo: string;
+  alt: string;
+  descricao: string;
+};
+
+const detalhesDasFotos: Record<string, DetalhesFoto> = {
+  "./fotos/01-nos-dois.jpg": {
+    data: "19/12",
+    ordem: 1,
+    titulo: "Nosso beijo",
+    alt: "Marcela e Felipe se beijam em um momento especial.",
+    descricao: "Um instante nosso para guardar com carinho.",
+  },
+  "./fotos/WhatsApp Image 2026-12-24 at 12.27.33 AM.jpeg": {
+    data: "19/12",
+    ordem: 2,
+    titulo: "Nós dois",
+    alt: "Marcela e Felipe sorrindo juntos.",
+    descricao: "Mais um pedacinho feliz daquele dia.",
+  },
+  "./fotos/WhatsApp Image 2026-12-24 at 12.27.33 AM (1).jpeg": {
+    data: "20/12",
+    ordem: 3,
+    titulo: "Alvor",
+    alt: "Fotografia do poema Alvor, escrito por Felipe Bragança.",
+    descricao: "Um poema para guardar o que floresce entre nós.",
+  },
+};
+
 const fotos = Object.entries(
   import.meta.glob<string>("./fotos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}", {
     eager: true,
     query: "?url",
     import: "default",
   }),
-).sort(([a], [b]) => a.localeCompare(b, "pt-BR", { numeric: true }));
+).map(([arquivo, url]) => ({
+  arquivo,
+  url,
+  ...(detalhesDasFotos[arquivo] ?? {
+    data: "",
+    ordem: Number.MAX_SAFE_INTEGER,
+    titulo: "Uma lembrança nossa",
+    alt: "Uma foto da nossa história.",
+    descricao: "Um momento para guardar com carinho.",
+  }),
+})).sort((a, b) => a.ordem - b.ordem || a.arquivo.localeCompare(b.arquivo, "pt-BR", { numeric: true }));
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -168,22 +210,86 @@ $("#saudade").addEventListener("click", (event) => {
 
 const visor = $<HTMLDialogElement>("#visor");
 const fecharVisor = $<HTMLButtonElement>("#fechar-visor");
+const imagemVisor = $<HTMLImageElement>("#imagem-visor");
+const legendaVisor = $("#visor-titulo");
+const dataVisor = $("#visor-data");
+const descricaoVisor = $("#visor-descricao");
+const contadorVisor = $("#visor-contador");
+const botaoAnterior = $<HTMLButtonElement>("#foto-anterior");
+const botaoProxima = $<HTMLButtonElement>("#proxima-foto");
+let indiceFotoAtual = 0;
 
-for (const [, url] of fotos) {
+function mostrarFoto(indice: number) {
+  indiceFotoAtual = (indice + fotos.length) % fotos.length;
+  const foto = fotos[indiceFotoAtual];
+  imagemVisor.src = foto.url;
+  imagemVisor.alt = foto.alt;
+  legendaVisor.textContent = foto.titulo;
+  dataVisor.textContent = foto.data;
+  dataVisor.hidden = !foto.data;
+  descricaoVisor.textContent = foto.descricao;
+  contadorVisor.textContent = `${indiceFotoAtual + 1} / ${fotos.length}`;
+}
+
+function abrirVisor(indice: number) {
+  mostrarFoto(indice);
+  visor.showModal();
+}
+
+const linhaTempo = $<HTMLOListElement>("#linha-tempo");
+for (const foto of fotos.filter((item) => item.data)) {
+  const item = document.createElement("li");
   const botao = document.createElement("button");
   const img = document.createElement("img");
+  const ponto = document.createElement("span");
+  const data = document.createElement("span");
+  const titulo = document.createElement("p");
+  const indice = fotos.indexOf(foto);
+
+  item.className = "linha-tempo-item";
   botao.type = "button";
-  botao.setAttribute("aria-label", "Ampliar foto");
-  img.src = url;
+  botao.className = "linha-tempo-foto";
+  botao.setAttribute("aria-label", `Abrir ${foto.titulo}, ${foto.data}`);
+  img.src = foto.url;
+  img.alt = foto.alt;
   img.loading = "lazy";
-  img.alt = "Um momento nosso";
   botao.append(img);
-  botao.addEventListener("click", () => {
-    visor.querySelector("img")!.src = url;
-    visor.showModal();
-  });
-  $("#galeria").append(botao);
+  botao.addEventListener("click", () => abrirVisor(indice));
+
+  ponto.className = "linha-tempo-ponto";
+  ponto.setAttribute("aria-hidden", "true");
+  data.className = "linha-tempo-data";
+  data.textContent = foto.data;
+  titulo.className = "linha-tempo-titulo";
+  titulo.textContent = foto.titulo;
+  item.append(botao, ponto, data, titulo);
+  linhaTempo.append(item);
 }
+
+botaoAnterior.addEventListener("click", () => mostrarFoto(indiceFotoAtual - 1));
+botaoProxima.addEventListener("click", () => mostrarFoto(indiceFotoAtual + 1));
+visor.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    mostrarFoto(indiceFotoAtual - 1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    mostrarFoto(indiceFotoAtual + 1);
+  }
+});
+
+let inicioToqueX: number | null = null;
+visor.addEventListener("touchstart", (event) => {
+  inicioToqueX = event.changedTouches[0]?.clientX ?? null;
+}, { passive: true });
+visor.addEventListener("touchend", (event) => {
+  if (inicioToqueX === null) return;
+  const fimToqueX = event.changedTouches[0]?.clientX;
+  const deslocamento = fimToqueX === undefined ? 0 : fimToqueX - inicioToqueX;
+  inicioToqueX = null;
+  if (Math.abs(deslocamento) < 45) return;
+  mostrarFoto(indiceFotoAtual + (deslocamento < 0 ? 1 : -1));
+}, { passive: true });
 
 fecharVisor.addEventListener("click", () => visor.close());
 visor.addEventListener("click", (event) => {
