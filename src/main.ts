@@ -237,6 +237,7 @@ function abrirVisor(indice: number) {
 }
 
 const linhaTempo = $<HTMLOListElement>("#linha-tempo");
+const continuaLinhaTempo = linhaTempo.querySelector<HTMLElement>(".linha-tempo-continua");
 for (const foto of fotos.filter((item) => item.data)) {
   const item = document.createElement("li");
   const botao = document.createElement("button");
@@ -263,7 +264,7 @@ for (const foto of fotos.filter((item) => item.data)) {
   titulo.className = "linha-tempo-titulo";
   titulo.textContent = foto.titulo;
   item.append(botao, ponto, data, titulo);
-  linhaTempo.append(item);
+  linhaTempo.insertBefore(item, continuaLinhaTempo);
 }
 
 botaoAnterior.addEventListener("click", () => mostrarFoto(indiceFotoAtual - 1));

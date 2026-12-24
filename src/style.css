@@ -91,12 +91,15 @@ h1 em, h2 em { color: var(--bordo); font-family: "Newsreader", serif; font-weigh
 .linha-tempo-cabecalho h2 { font-size: clamp(3rem, 6vw, 6rem); line-height: 1.03; }
 .linha-tempo-cabecalho h2 em { display: inline-block; color: var(--bordo); font-family: "Newsreader", serif; font-weight: 300; }
 .linha-tempo-lista { --altura-foto: 170px; --espaco-linha: 18px; --distancia-itens: clamp(1.5rem, 4vw, 3.5rem); display: flex; gap: var(--distancia-itens); overflow-x: auto; padding: 0 .25rem 1.5rem; list-style: none; scroll-snap-type: x mandatory; scrollbar-color: var(--bordo) transparent; scrollbar-width: thin; }
-.linha-tempo-item { position: relative; flex: 0 0 clamp(220px, 26vw, 280px); scroll-snap-align: center; }
+.linha-tempo-item, .linha-tempo-continua { position: relative; flex: 0 0 clamp(220px, 26vw, 280px); scroll-snap-align: center; }
 .linha-tempo-item::after { position: absolute; z-index: 0; top: calc(var(--altura-foto) + var(--espaco-linha) + 6px); left: 50%; width: calc(100% + var(--distancia-itens)); height: 1px; background: rgba(122,63,70,.42); content: ""; }
-.linha-tempo-item:last-child::after { display: none; }
 .linha-tempo-foto { position: relative; z-index: 1; display: block; width: 100%; height: var(--altura-foto); border: 0; background: var(--vinho); overflow: hidden; }
 .linha-tempo-foto img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s ease; }
 .linha-tempo-foto:hover img { transform: scale(1.05); filter: saturate(1); }
+.linha-tempo-futuro { display: grid; width: 100%; height: var(--altura-foto); align-content: center; justify-items: center; gap: .7rem; border: 1px dashed rgba(122,63,70,.42); background: rgba(242,238,230,.48); color: var(--bordo); }
+.linha-tempo-futuro > span { font-size: 1.4rem; }
+.linha-tempo-futuro p { font-family: "Newsreader", serif; font-size: 1.5rem; font-style: italic; }
+.linha-tempo-futuro small { color: rgba(52,46,45,.68); font-size: .62rem; letter-spacing: .11em; text-transform: uppercase; }
 .linha-tempo-ponto { position: relative; z-index: 1; display: block; width: 12px; height: 12px; margin: var(--espaco-linha) auto 0; border: 3px solid var(--creme-2); border-radius: 50%; background: var(--bordo); box-shadow: 0 0 0 1px var(--bordo); }
 .linha-tempo-data { display: block; margin-top: 1rem; color: var(--bordo); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-align: center; }
 .linha-tempo-titulo { margin-top: .45rem; color: var(--grafite); font-family: "Newsreader", serif; font-size: 1.3rem; font-style: italic; text-align: center; }
