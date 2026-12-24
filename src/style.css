@@ -44,6 +44,7 @@ img { display: block; max-width: 100%; }
 .topbar-links a:hover::after { transform: scaleX(1); }
 
 .hero {
+  position: relative;
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 54%) minmax(300px, 46%);
@@ -205,6 +206,7 @@ dialog[open] img { animation: abrirFoto .45s cubic-bezier(.16,1,.3,1) both; }
   .hero-foto { height: auto; min-height: 0; }
   .hero-foto img { object-position: 50% 55%; }
   .foto-nota { bottom: 1.25rem; left: 1.25rem; font-size: .92rem; }
+  .rolar { top: calc(55svh - 3.25rem); right: 1.25rem; bottom: auto; }
   .hero-conteudo { min-height: 45svh; justify-content: center; margin-top: 0; padding: 2.25rem 1.25rem 4.5rem; }
   .hero-conteudo .eyebrow { margin-bottom: 1rem; }
   h1 { max-width: 12ch; font-size: clamp(3.1rem, 13.5vw, 5.2rem); }
@@ -231,6 +233,8 @@ dialog[open] img { animation: abrirFoto .45s cubic-bezier(.16,1,.3,1) both; }
   .hero { grid-template-rows: 52svh auto; }
   .hero-foto img { object-position: 50% 58%; }
   .hero-conteudo { min-height: 48svh; }
+  .rolar { top: calc(52svh - 3.25rem); }
+  .rolar span { display: none; }
   .visor-conteudo { width: calc(100vw - 2rem); }
   .visor-anterior { left: .5rem; }
   .visor-proxima { right: .5rem; }
