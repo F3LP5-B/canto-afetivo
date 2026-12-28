@@ -78,14 +78,14 @@ const detalhesDasFotos: Record<string, DetalhesFoto> = {
     descricao: "Um poema para guardar o que floresce entre nós.",
   },
   "./fotos/WhatsApp Image 2026-12-28 at 3.13.05 PM.jpeg": {
-    data: "28/12",
+    data: "27/12",
     ordem: 4,
     titulo: "Nosso jeitinho",
     alt: "Marcela e Felipe fazem careta juntos para a câmera.",
     descricao: "Até as nossas caretas viram lembranças boas.",
   },
   "./fotos/WhatsApp Image 2026-12-28 at 3.13.05 PM (1).jpeg": {
-    data: "28/12",
+    data: "27/12",
     ordem: 5,
     titulo: "Meu sorriso favorito",
     alt: "Marcela e Felipe sorriem juntos para a câmera.",
